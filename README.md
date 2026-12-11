@@ -35,7 +35,9 @@ System / Light / Dark switch in the shared header lets visitors override it; the
 choice is saved in `localStorage` under `theme` and applies on every page. Choosing
 System clears it. A small inline script in `_layouts/default.html` applies a saved
 choice before the stylesheet loads to avoid a flash of the wrong theme. Without
-JavaScript or storage, the switch stays hidden and the automatic behavior still works.
+JavaScript the switch stays hidden and the automatic behavior still works. If the
+browser blocks storage, the switch still works for the current page, but the choice
+isn't remembered.
 
 Colors are CSS custom properties at the top of `assets/styles.scss`. The
 `dark-palette` mixin holds the dark overrides and is applied both by the

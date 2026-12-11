@@ -27,7 +27,9 @@
           try {
             if (choice === "system") localStorage.removeItem("theme");
             else localStorage.setItem("theme", choice);
-          } catch (e) {}
+          } catch (e) {
+            if (!(e instanceof DOMException)) throw e;
+          }
         });
       })();
     </script>

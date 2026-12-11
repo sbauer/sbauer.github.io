@@ -165,11 +165,14 @@ p { margin: 0 0 24px; }
 .footer-links a:hover { color: var(--green); }
 .theme-credit { font-size: 0.7rem; }
 
+@media (max-width: 840px) {
+  .header-inner { flex-wrap: wrap; gap: 12px; padding-block: 24px 16px; }
+  .theme-switch { margin-left: auto; }
+  .site-nav { order: 1; width: 100%; margin-left: 0; justify-content: space-between; gap: 0 12px; }
+}
+
 @media (max-width: 700px) {
   .container { width: calc(100% - 48px); }
-  .header-inner { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding-block: 24px 16px; }
-  .site-nav { grid-column: 1 / -1; width: 100%; margin-left: 0; justify-content: space-between; gap: 0 12px; }
-  .theme-switch { grid-row: 1; grid-column: 2; }
   .site-nav a { font-size: 0.8rem; }
   .main { padding-block: 22.4px 72px; }
   .intro p:not(.eyebrow) { font-size: 1.2rem; }

@@ -15,7 +15,10 @@
 					return explicit ? theme : "system";
 				},
 				saved: function () {
-					try { return localStorage.getItem("theme"); } catch (e) { return null; }
+					try { return localStorage.getItem("theme"); } catch (e) {
+						if (e instanceof DOMException) return null;
+						throw e;
+					}
 				}
 			};
 			window.siteTheme.apply(window.siteTheme.saved());
