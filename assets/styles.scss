@@ -45,7 +45,7 @@ svg { width: 1.25em; height: 1.25em; fill: currentColor; }
 }
 .skip-link:focus { top: 12px; }
 .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.header-inner { min-height: 116px; border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 88px; border-bottom: 1px solid var(--line); }
 .logo { display: inline-flex; align-items: center; gap: 13px; font-size: 1rem; font-weight: 650; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .logo-mark { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #e7f2eb; font: bold 1.6rem/1 Georgia, serif; }
 .logo-mark span { color: var(--green); }
@@ -54,7 +54,7 @@ svg { width: 1.25em; height: 1.25em; fill: currentColor; }
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--ink); }
 .site-nav a[aria-current]::after { position: absolute; bottom: 4px; left: 0; width: 100%; height: 2px; background: var(--accent); content: ""; }
 
-.main { flex: 1; padding-block: 80px 112px; }
+.main { flex: 1; padding-block: 48px 96px; }
 .main:focus { outline: none; }
 .content { max-width: 720px; }
 h1, h2, h3, h4 { color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.15; }
@@ -76,10 +76,8 @@ p { margin: 0 0 24px; }
 .item--post h2 { margin-top: 0; }
 .nav--share a, .nav--social a { display: inline-block; padding: 12px; }
 
-.home-main { padding-top: 94px; padding-bottom: 88px; }
+.home-main { padding-top: 56px; padding-bottom: 88px; }
 .eyebrow { color: var(--muted); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; }
-.intro .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; }
-.location-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 .intro h1 { margin-bottom: 26px; font-size: clamp(3.5rem, 7.5vw, 5.75rem); }
 .intro p:not(.eyebrow) { max-width: 580px; font-size: 1.375rem; line-height: 1.65; }
 .intro p:not(.eyebrow) + p { margin-top: -14px; color: var(--muted); font-size: 1rem; }
@@ -105,9 +103,8 @@ p { margin: 0 0 24px; }
   .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; padding-block: 24px 16px; }
   .site-nav { width: 100%; justify-content: space-between; gap: 0 12px; }
   .site-nav a { font-size: 0.8rem; }
-  .main { padding-block: 56px 72px; }
+  .main { padding-block: 32px 72px; }
   .intro p:not(.eyebrow) { font-size: 1.2rem; }
-  .intro .eyebrow { margin-bottom: 24px; }
   .explore { grid-template-columns: 1fr; gap: 24px; margin-top: 56px; }
   .explore-link { padding-top: 20px; }
   .explore-link h2 { margin-top: 10px; }
