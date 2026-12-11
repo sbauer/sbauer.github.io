@@ -10,5 +10,26 @@
         <a href="{{ item.url | relative_url }}"{% if page_url == item_url or item.url == "/blog/" and page.layout == "post" %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
     </nav>
+    <fieldset class="theme-switch" hidden>
+      <legend class="visually-hidden">Color theme</legend>
+      <input type="radio" name="theme" id="theme-system" value="system"><label for="theme-system">System</label>
+      <input type="radio" name="theme" id="theme-light" value="light"><label for="theme-light">Light</label>
+      <input type="radio" name="theme" id="theme-dark" value="dark"><label for="theme-dark">Dark</label>
+    </fieldset>
+    <script>
+      (function () {
+        var theme = window.siteTheme, form = document.currentScript.previousElementSibling;
+        if (!theme) return;
+        form.querySelector('[value="' + theme.apply(theme.saved()) + '"]').checked = true;
+        form.hidden = false;
+        form.addEventListener("change", function (event) {
+          var choice = theme.apply(event.target.value);
+          try {
+            if (choice === "system") localStorage.removeItem("theme");
+            else localStorage.setItem("theme", choice);
+          } catch (e) {}
+        });
+      })();
+    </script>
   </div>
 </header>
