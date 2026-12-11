@@ -52,6 +52,7 @@ defaults:
     values:
       layout: post
       permalink: /blog/:year/:month/:day/:title/
+      feature_image: "/images/camden-yards.jpg"
 
 navigation_header:
 - title: Home

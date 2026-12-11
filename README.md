@@ -46,8 +46,9 @@ A short introduction that also serves as the listing excerpt.
 The rest of the post goes here.
 ```
 
-Posts inherit the theme's `post` layout and are published at
-`/blog/YYYY/MM/DD/your-post-title/`. Use `<!-- more -->` to mark the end of the
+Posts inherit the theme's `post` layout, the site's Camden Yards banner image, and are
+published at `/blog/YYYY/MM/DD/your-post-title/`. Set `feature_image` in a post's front
+matter to use a different banner from `images/`. Use `<!-- more -->` to mark the end of the
 excerpt; keep introductions short because the theme also limits listing excerpts.
 Future-dated posts stay hidden until a build on or after their publication date;
 GitHub Pages does not automatically rebuild just because that date has arrived.
