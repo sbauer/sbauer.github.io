@@ -21,6 +21,7 @@
 		{% endif %}
 
     <link rel="stylesheet" href="{{ "/assets/styles.css" | relative_url }}">
+    {% feed_meta %}
 
 		{% if site.avatarurl %}{% include site-favicons.html %}{% endif %}
 		<script defer data-domain="shanebauer.com" src="https://plausible.io/js/script.js"></script>

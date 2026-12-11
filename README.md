@@ -1,1 +1,78 @@
-personal
+# Personal site
+
+This site uses [Jekyll](https://jekyllrb.com/) with the
+[Alembic theme](https://alembic.darn.es/). GitHub Pages builds the repository root
+from `master` and serves it at <https://www.shanebauer.com>.
+
+## Local preview
+
+Use Ruby 3.3 and the Bundler version recorded in `Gemfile.lock`. The older Ruby
+included with macOS is not sufficient.
+
+```sh
+gem install bundler -v 4.0.23
+bundle install
+bundle exec jekyll serve
+```
+
+Open <http://localhost:4000>. To include unpublished drafts in the preview:
+
+```sh
+bundle exec jekyll serve --drafts
+```
+
+Restart the server after changing `_config.yml`.
+
+## Writing a blog post
+
+The blog lives at `/blog/`. Published posts appear newest first, with their dates
+and excerpts. The homepage remains separate from the blog.
+
+Create `_posts/YYYY-MM-DD-your-post-title.md`, using the intended publication date
+in the filename. Create `_posts/` when publishing the first post. Begin with YAML
+front matter and Markdown content:
+
+```markdown
+---
+title: "Your post title"
+---
+
+A short introduction that also serves as the listing excerpt.
+
+<!-- more -->
+
+## A heading
+
+The rest of the post goes here.
+```
+
+Posts inherit the theme's `post` layout and are published at
+`/blog/YYYY/MM/DD/your-post-title/`. Use `<!-- more -->` to mark the end of the
+excerpt; keep introductions short because the theme also limits listing excerpts.
+Future-dated posts stay hidden until a build on or after their publication date;
+GitHub Pages does not automatically rebuild just because that date has arrived.
+
+For images, add a file under `images/` and reference it with a relative URL filter:
+
+```liquid
+![Describe the image]({{ "/images/my-post-image.jpg" | relative_url }})
+```
+
+### Drafts and publishing
+
+Start with `_drafts/example-post.md` for an unpublished example. Draft filenames
+do not need a date, and drafts are excluded from normal builds and the public
+feed. Use `--drafts` only for local previews.
+
+To publish, move the draft into `_posts/` with a dated filename, update its title
+and content, and remove any example text. Build locally:
+
+```sh
+bundle exec jekyll build
+```
+
+Review the changes, then merge them into `master` to trigger the existing GitHub
+Pages deployment. Do not commit generated `_site/` output.
+
+Readers can subscribe through the blog's feed link at `/feed.xml`. The feed
+updates when the site is rebuilt with published posts.

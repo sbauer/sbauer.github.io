@@ -46,6 +46,12 @@ defaults:
   -
     values:
       image: "/assets/default-social-image.png" 
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:year/:month/:day/:title/
 
 navigation_header:
 - title: Home
@@ -54,6 +60,8 @@ navigation_header:
   url: /about
 - title: Projects
   url: /projects
+- title: Blog
+  url: /blog/
 - title: Contact
   url: /contact
 
