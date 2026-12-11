@@ -21,7 +21,7 @@
 			{% seo %}
 		{% endif %}
 
-    <link rel="stylesheet" href="{{ "/assets/styles.css" | relative_url }}">
+    <link rel="stylesheet" href="{{ "/assets/styles.css" | relative_url }}?v={{ site.time | date: "%s" }}">
     {% feed_meta %}
 
 		{% if site.avatarurl %}{% include site-favicons.html %}{% endif %}

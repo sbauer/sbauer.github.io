@@ -32,7 +32,9 @@ for use in posts.
 
 Local layouts in `_layouts/` and shared header/footer includes define the page
 structure. `assets/styles.scss` contains the responsive design without external
-font dependencies. Alembic still supplies the blog helpers and other theme
+font dependencies. The default layout links it with a build-time `?v=` value
+because GitHub Pages lets browsers cache CSS for a day; keep that query string so
+returning visitors get new styles with new HTML. Alembic still supplies the blog helpers and other theme
 includes. Keep the header, readable content width, and keyboard focus styles
 consistent when adding pages.
 
