@@ -1,11 +1,10 @@
 <footer class="footer">
-        <div class="container">
-          <div class="copyright  typeset">
-            <small class="small">&copy; {{ site.title }} {{ site.time | date: '%Y' }}</small>
-          </div>
-      
-          <div style="font-size: 0.7em">
-        <a href="https://alembic.darn.es/" target="_blank">Alembic Theme</a>
-          </div>    
-        </div>
-      </footer>
+  <div class="container footer-inner">
+    <small>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</small>
+    <nav class="footer-links" aria-label="Elsewhere">
+      <a href="https://github.com/{{ site.github_username }}">GitHub <span aria-hidden="true">&nearr;</span></a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS <span aria-hidden="true">&nearr;</span></a>
+      <a class="theme-credit" href="https://alembic.darn.es/">Built on Alembic</a>
+    </nav>
+  </div>
+</footer>

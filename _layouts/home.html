@@ -4,14 +4,32 @@ layout: default
 
 {% include site-header.html %}
 
-<main class="main  container">
-
-	<article class="article  article--page  content  typeset">
+<main id="main" class="main container home-main" tabindex="-1">
+  <article class="intro typeset">
+    <p class="eyebrow"><span class="location-dot" aria-hidden="true"></span>Baltimore, Maryland</p>
     {{ content }}
-
-    </article>
-
+    <a class="intro-link" href="{{ '/about' | relative_url }}">A little more about me <span aria-hidden="true">&rarr;</span></a>
+  </article>
+  <nav class="explore" aria-label="Explore the site">
+    <a class="explore-link" href="{{ '/projects' | relative_url }}">
+      <span class="eyebrow">01 / Projects</span>
+      <h2>Things I've built</h2>
+      <p>Code, libraries, and side projects.</p>
+      <span class="explore-arrow" aria-hidden="true">&nearr;</span>
+    </a>
+    <a class="explore-link" href="{{ '/blog/' | relative_url }}">
+      <span class="eyebrow">02 / Blog</span>
+      <h2>Notes along the way</h2>
+      <p>Software, engineering, and learning.</p>
+      <span class="explore-arrow" aria-hidden="true">&nearr;</span>
+    </a>
+    <a class="explore-link" href="{{ '/contact' | relative_url }}">
+      <span class="eyebrow">03 / Contact</span>
+      <h2>Say hello</h2>
+      <p>Let's get in touch.</p>
+      <span class="explore-arrow" aria-hidden="true">&nearr;</span>
+    </a>
+  </nav>
 </main>
 
 {% include site-footer.html %}
-

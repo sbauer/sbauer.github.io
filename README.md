@@ -23,6 +23,19 @@ bundle exec jekyll serve --drafts
 
 Restart the server after changing `_config.yml`.
 
+## Design
+
+The site uses a text-first layout with a white background, charcoal text, and
+emerald accents. Shared navigation stays visible on small screens; there is no
+photo banner or JavaScript menu. The original photographs remain in `images/`
+for use in posts.
+
+Local layouts in `_layouts/` and shared header/footer includes define the page
+structure. `assets/styles.scss` contains the responsive design without external
+font dependencies. Alembic still supplies the blog helpers and other theme
+includes. Keep the header, readable content width, and keyboard focus styles
+consistent when adding pages.
+
 ## Writing a blog post
 
 The blog lives at `/blog/`. Published posts appear newest first, with their dates
