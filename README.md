@@ -30,6 +30,11 @@ emerald accents. Shared navigation stays visible on small screens; there is no
 photo banner or JavaScript menu. The original photographs remain in `images/`
 for use in posts.
 
+The site follows the visitor's system light or dark preference automatically, with
+no toggle or JavaScript. Colors are CSS custom properties at the top of
+`assets/styles.scss`; the `prefers-color-scheme: dark` block overrides them. Use
+those variables instead of hard-coded colors so new styles work in both modes.
+
 Local layouts in `_layouts/` and shared header/footer includes define the page
 structure. `assets/styles.scss` contains the responsive design without external
 font dependencies. The default layout links it with a build-time `?v=` value
