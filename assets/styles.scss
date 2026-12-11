@@ -101,6 +101,9 @@ p { margin: 0 0 24px; }
   backdrop-filter: blur(10px);
 }
 .home-hero + .explore { margin-top: 64px; }
+@media (min-width: 1024px) {
+  .home-hero { background-position: center, 3% 56%, 0 0; background-size: auto, auto 230%, auto; }
+}
 .home-hero .intro h1 { margin-bottom: 20px; font-size: clamp(3rem, 6vw, 4.75rem); }
 .home-hero .intro p:last-of-type { margin-bottom: 16px; }
 .explore { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 92px; }
