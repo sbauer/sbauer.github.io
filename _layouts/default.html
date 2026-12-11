@@ -5,6 +5,24 @@
 		<!-- General meta -->
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="color-scheme" content="light dark">
+		<script>
+			window.siteTheme = {
+				apply: function (theme) {
+					var explicit = theme === "light" || theme === "dark";
+					if (explicit) document.documentElement.setAttribute("data-theme", theme);
+					else document.documentElement.removeAttribute("data-theme");
+					document.querySelector('meta[name="color-scheme"]').content = explicit ? theme : "light dark";
+					return explicit ? theme : "system";
+				},
+				saved: function () {
+					try { return localStorage.getItem("theme"); } catch (e) {
+						if (e instanceof DOMException) return null;
+						throw e;
+					}
+				}
+			};
+			window.siteTheme.apply(window.siteTheme.saved());
+		</script>
 
 		{% if page.indexing == false %}
 			<meta name="robots" content="noindex">

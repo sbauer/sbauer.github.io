@@ -30,10 +30,20 @@ emerald accents. Shared navigation stays visible on small screens; there is no
 photo banner or JavaScript menu. The original photographs remain in `images/`
 for use in posts.
 
-The site follows the visitor's system light or dark preference automatically, with
-no toggle or JavaScript. Colors are CSS custom properties at the top of
-`assets/styles.scss`; the `prefers-color-scheme: dark` block overrides them. Use
-those variables instead of hard-coded colors so new styles work in both modes.
+The site follows the visitor's system light or dark preference by default. A small
+theme icon at the end of the shared header opens a System / Light / Dark menu that
+lets visitors override it. The choice is saved in `localStorage` under `theme` and
+applies on every page. Choosing System clears it. A small inline script in
+`_layouts/default.html` applies a saved choice before the stylesheet loads to avoid
+a flash of the wrong theme. Without
+JavaScript the icon stays hidden and the automatic behavior still works. If the
+browser blocks storage, the menu still works for the current page, but the choice
+isn't remembered.
+
+Colors are CSS custom properties at the top of `assets/styles.scss`. The
+`dark-palette` mixin holds the dark overrides and is applied both by the
+`prefers-color-scheme: dark` media query and by `data-theme="dark"`. Use those
+variables instead of hard-coded colors so new styles work in every mode.
 
 Local layouts in `_layouts/` and shared header/footer includes define the page
 structure. `assets/styles.scss` contains the responsive design without external

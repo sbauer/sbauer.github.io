@@ -10,5 +10,48 @@
         <a href="{{ item.url | relative_url }}"{% if page_url == item_url or item.url == "/blog/" and page.layout == "post" %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
     </nav>
+    <details class="theme-menu" hidden>
+      <summary aria-label="Color theme" title="Color theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 5v14a7 7 0 0 0 0-14z"/></svg>
+      </summary>
+      <fieldset class="theme-menu-panel">
+        <legend>Color theme</legend>
+        <label><input type="radio" name="theme" value="system"> System</label>
+        <label><input type="radio" name="theme" value="light"> Light</label>
+        <label><input type="radio" name="theme" value="dark"> Dark</label>
+      </fieldset>
+    </details>
+    <script>
+      (function () {
+        var theme = window.siteTheme, menu = document.currentScript.previousElementSibling;
+        if (!theme) return;
+        var summary = menu.querySelector("summary");
+        function select(choice) {
+          menu.querySelector('[value="' + choice + '"]').checked = true;
+          summary.setAttribute("aria-label", "Color theme: " + choice.charAt(0).toUpperCase() + choice.slice(1));
+        }
+        select(theme.apply(theme.saved()));
+        menu.hidden = false;
+        menu.addEventListener("change", function (event) {
+          var choice = theme.apply(event.target.value);
+          select(choice);
+          try {
+            if (choice === "system") localStorage.removeItem("theme");
+            else localStorage.setItem("theme", choice);
+          } catch (e) {
+            if (!(e instanceof DOMException)) throw e;
+          }
+        });
+        menu.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && menu.open) {
+            menu.open = false;
+            summary.focus();
+          }
+        });
+        document.addEventListener("click", function (event) {
+          if (menu.open && !menu.contains(event.target)) menu.open = false;
+        });
+      })();
+    </script>
   </div>
 </header>
