@@ -4,4 +4,4 @@ title: ShaneBauer.com
 ---
 # Hi, I'm Shane.
 
-I'm an engineering manager at [GitHub](https://github.com), working on repos and governance.
+I'm an engineering manager at [GitHub](https://github.com), working on governance and AI security.
