@@ -13,4 +13,4 @@ feature_image: "/images/camden-yards.jpg"
 
 [Rocket Skybox](https://github.com/sbauer/rocket-skybox){:target="_blank"} - Desktop app for browsing and watching Rocket League replays in 2D and 3D
 
-[Usage Bar for Herdr](https://github.com/sbauer/herdr-usage-bar){:target="_blank"} - Herdr add-on that shows how much usage each coding agent has left, plus token counts and estimated costs
+[Outlast for Herdr](https://github.com/sbauer/herdr-outlast){:target="_blank"} - Herdr add-on that shows how much usage each coding agent has left and whether it will last until the limit resets, plus token counts and estimated costs
